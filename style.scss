@@ -1,0 +1,264 @@
+// VBox Admin Dashboard - styles
+$color-bg: #f4f6f9;
+$color-primary: #1f3864;
+$color-accent: #2f80ed;
+$color-online: #27ae60;
+$color-offline: #eb5757;
+$color-warning: #f2994a;
+$color-card-bg: #ffffff;
+$color-text-muted: #6b7280;
+$radius: 10px;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: $color-bg;
+  color: #1a1a1a;
+}
+
+.topbar {
+  background: $color-primary;
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  h1 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+
+  input[type="text"] {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: $radius;
+    font-size: 0.95rem;
+  }
+
+  button {
+    padding: 0.55rem 0.9rem;
+    border-radius: $radius;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.85rem;
+
+    &:hover {
+      background: #f0f0f0;
+    }
+
+    &.danger {
+      color: $color-offline;
+      border-color: $color-offline;
+    }
+  }
+}
+
+.summary-bar {
+  display: flex;
+  gap: 1rem;
+  padding: 0 1.5rem 1rem;
+  flex-wrap: wrap;
+
+  .summary-card {
+    background: $color-card-bg;
+    border-radius: $radius;
+    padding: 0.85rem 1.2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    min-width: 150px;
+
+    .label {
+      font-size: 0.75rem;
+      color: $color-text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .value {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+  }
+}
+
+#status-banner {
+  margin: 0 1.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: $radius;
+  font-size: 0.9rem;
+  display: none;
+
+  &.error {
+    display: block;
+    background: #fdecea;
+    color: #b3261e;
+    border: 1px solid #f5c2c0;
+  }
+
+  &.loading {
+    display: block;
+    background: #eaf2ff;
+    color: $color-accent;
+    border: 1px solid #cfe2ff;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  padding: 0 1.5rem 2rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    padding: 0 1rem 2rem;
+  }
+}
+
+.machine-card {
+  background: $color-card-bg;
+  border-radius: $radius;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .machine-id {
+      font-weight: 600;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+
+      &::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      &.online {
+        background: rgba(39, 174, 96, 0.12);
+        color: $color-online;
+        &::before {
+          background: $color-online;
+        }
+      }
+
+      &.offline {
+        background: rgba(235, 87, 87, 0.12);
+        color: $color-offline;
+        &::before {
+          background: $color-offline;
+        }
+      }
+    }
+  }
+
+  .location {
+    font-size: 0.85rem;
+    color: $color-text-muted;
+  }
+
+  .stock-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+
+    .stock-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 4px;
+      background: #e5e7eb;
+      overflow: hidden;
+
+      .stock-fill {
+        height: 100%;
+        background: $color-accent;
+      }
+
+      &.low .stock-fill {
+        background: $color-warning;
+      }
+
+      &.critical .stock-fill {
+        background: $color-offline;
+      }
+    }
+  }
+
+  .sales {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $color-primary;
+  }
+}
+
+.skeleton {
+  background: $color-card-bg;
+  border-radius: $radius;
+  padding: 1rem 1.1rem;
+  min-height: 120px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    animation: shimmer 1.2s infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+footer {
+  padding: 1rem 1.5rem 2rem;
+  font-size: 0.75rem;
+  color: $color-text-muted;
+  text-align: center;
+}

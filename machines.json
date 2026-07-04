@@ -1,0 +1,10 @@
+[
+  { "id": "VB-001", "location": "Astana, Expo Business Center, 3rd floor", "status": "online", "stockLevel": 82, "todaySales": 14500 },
+  { "id": "VB-002", "location": "Astana, Nurly Tau Office Tower, Lobby", "status": "online", "stockLevel": 45, "todaySales": 9800 },
+  { "id": "VB-003", "location": "Astana, Q Business Center, 5th floor", "status": "offline", "stockLevel": 12, "todaySales": 0 },
+  { "id": "VB-004", "location": "Almaty, Esentai Tower, 2nd floor", "status": "online", "stockLevel": 67, "todaySales": 21300 },
+  { "id": "VB-005", "location": "Almaty, Dostyk Plaza, Coworking zone", "status": "online", "stockLevel": 91, "todaySales": 17250 },
+  { "id": "VB-006", "location": "Astana, AITU Campus, Main hall", "status": "offline", "stockLevel": 5, "todaySales": 0 },
+  { "id": "VB-007", "location": "Almaty, Tech Garden, Open space", "status": "online", "stockLevel": 58, "todaySales": 11200 },
+  { "id": "VB-008", "location": "Astana, Talan Towers, 8th floor", "status": "online", "stockLevel": 73, "todaySales": 15600 }
+]

@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f4f6f9;
+  color: #1a1a1a;
+}
+
+.topbar {
+  background: #1f3864;
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.topbar h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.topbar .subtitle {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.controls input[type=text] {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+.controls button {
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.controls button:hover {
+  background: #f0f0f0;
+}
+.controls button.danger {
+  color: #eb5757;
+  border-color: #eb5757;
+}
+
+.summary-bar {
+  display: flex;
+  gap: 1rem;
+  padding: 0 1.5rem 1rem;
+  flex-wrap: wrap;
+}
+.summary-bar .summary-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0.85rem 1.2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  min-width: 150px;
+}
+.summary-bar .summary-card .label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.summary-bar .summary-card .value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+#status-banner {
+  margin: 0 1.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  display: none;
+}
+#status-banner.error {
+  display: block;
+  background: #fdecea;
+  color: #b3261e;
+  border: 1px solid #f5c2c0;
+}
+#status-banner.loading {
+  display: block;
+  background: #eaf2ff;
+  color: #2f80ed;
+  border: 1px solid #cfe2ff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  padding: 0 1.5rem 2rem;
+}
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem 2rem;
+  }
+}
+
+.machine-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.machine-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.machine-card .card-header .machine-id {
+  font-weight: 600;
+}
+.machine-card .card-header .status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+.machine-card .card-header .status-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.machine-card .card-header .status-dot.online {
+  background: rgba(39, 174, 96, 0.12);
+  color: #27ae60;
+}
+.machine-card .card-header .status-dot.online::before {
+  background: #27ae60;
+}
+.machine-card .card-header .status-dot.offline {
+  background: rgba(235, 87, 87, 0.12);
+  color: #eb5757;
+}
+.machine-card .card-header .status-dot.offline::before {
+  background: #eb5757;
+}
+.machine-card .location {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+.machine-card .stock-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+.machine-card .stock-row .stock-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 4px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+.machine-card .stock-row .stock-bar .stock-fill {
+  height: 100%;
+  background: #2f80ed;
+}
+.machine-card .stock-row .stock-bar.low .stock-fill {
+  background: #f2994a;
+}
+.machine-card .stock-row .stock-bar.critical .stock-fill {
+  background: #eb5757;
+}
+.machine-card .sales {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f3864;
+}
+
+.skeleton {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  min-height: 120px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+footer {
+  padding: 1rem 1.5rem 2rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-align: center;
+}

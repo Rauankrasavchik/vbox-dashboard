@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VBox Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>VBox Admin Dashboard</h1>
+      <div class="subtitle">Vending machine network monitoring</div>
+    </div>
+    <div class="subtitle" id="last-updated">Last updated: --</div>
+  </header>
+
+  <section class="controls">
+    <input
+      type="text"
+      id="search-input"
+      placeholder="Search by machine ID or location..."
+      aria-label="Search machines"
+    />
+    <button id="refresh-btn" type="button">Refresh now</button>
+    <button id="simulate-slow-btn" type="button">Simulate slow network</button>
+    <button id="simulate-error-btn" type="button" class="danger">Simulate API error</button>
+  </section>
+
+  <section class="summary-bar" id="summary-bar">
+    <div class="summary-card">
+      <div class="label">Total machines</div>
+      <div class="value" id="summary-total">--</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Online</div>
+      <div class="value" id="summary-online">--</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Offline</div>
+      <div class="value" id="summary-offline">--</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Total sales today</div>
+      <div class="value" id="summary-sales">--</div>
+    </div>
+  </section>
+
+  <div id="status-banner"></div>
+
+  <main class="grid" id="machine-grid" aria-live="polite">
+    <!-- machine cards or skeletons are injected here by app.js -->
+  </main>
+
+  <footer>VBox internal tool &mdash; for demonstration and internship reporting purposes.</footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
